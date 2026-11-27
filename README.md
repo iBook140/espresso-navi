@@ -5,6 +5,8 @@ click an element to **select it as a whole**, and **fold / unfold** it in the ed
 
 Works great with **WordPress / PHP templates**, where HTML tags and PHP functions are mixed in one file.
 
+![Espresso Navi – drag & drop, multi-selection and folding](media/demo.gif)
+
 ## Features
 
 - **Select whole elements** – one click selects the complete tag incl. content, the whole function or the whole CSS rule.
