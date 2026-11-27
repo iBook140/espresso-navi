@@ -45,6 +45,5 @@ npx ovsx publish espresso-navi-<version>.vsix -p <TOKEN>
 - [ ] Version in `package.json` erhöht
 - [ ] `CHANGELOG.md` ergänzt
 - [ ] `npm run compile` ohne Fehler, Erweiterung lokal getestet (`F5`)
-- [ ] optional: GitHub-Repo anlegen und `"repository"` in der `package.json` eintragen
-      (dann `--allow-missing-repository` in den Scripts entfernen)
+- [ ] Änderungen committen und pushen (`git push`)
 - [ ] optional: Screenshot/GIF in die README (Bilder per **https**-URL einbinden)
