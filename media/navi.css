@@ -1,0 +1,164 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#msg {
+  padding: 8px 20px;
+  color: var(--vscode-descriptionForeground);
+}
+
+#msg:empty {
+  display: none;
+}
+
+#tree {
+  position: relative;
+  outline: none;
+  min-height: calc(100% - 4px);
+  padding-bottom: 24px;
+  box-sizing: border-box;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  line-height: 22px;
+  padding-right: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--vscode-list-hoverBackground);
+  color: var(--vscode-list-hoverForeground);
+}
+
+.row.selected {
+  background: var(--vscode-list-inactiveSelectionBackground);
+  color: var(--vscode-list-inactiveSelectionForeground);
+}
+
+#tree:focus .row.selected {
+  background: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
+}
+
+#tree:focus .row.focused {
+  outline: 1px solid var(--vscode-list-focusOutline, var(--vscode-focusBorder));
+  outline-offset: -1px;
+}
+
+.row.dragging {
+  opacity: 0.45;
+}
+
+.row.drop-inside {
+  background: var(--vscode-list-dropBackground);
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid var(--vscode-tree-indentGuidesStroke, rgba(128, 128, 128, 0.35));
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.twistie {
+  flex: none;
+  width: 16px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  margin-right: 6px;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail {
+  margin-left: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.92em;
+  opacity: 0.7;
+}
+
+.actions {
+  display: none;
+  flex: none;
+  margin-left: auto;
+  padding-left: 4px;
+}
+
+.row:hover .actions,
+.row.selected .actions {
+  display: flex;
+}
+
+.action {
+  padding: 1px;
+  border-radius: 4px;
+}
+
+.action:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+/* Einfügelinie beim Ziehen */
+#drop-line {
+  display: none;
+  position: absolute;
+  right: 4px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--vscode-focusBorder, #0078d4);
+  pointer-events: none;
+  z-index: 10;
+}
+
+#drop-line::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: -3px;
+  width: 4px;
+  height: 4px;
+  border: 2px solid var(--vscode-focusBorder, #0078d4);
+  border-radius: 50%;
+  background: var(--vscode-sideBar-background);
+}
+
+.drag-ghost {
+  position: absolute;
+  top: -1000px;
+  left: -1000px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  font-size: 11px;
+}

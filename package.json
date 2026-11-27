@@ -1,0 +1,380 @@
+{
+  "name": "espresso-navi",
+  "displayName": "Espresso Navi",
+  "description": "Nested element navigator for HTML, PHP templates, CSS/SCSS, XML & JS – fold/unfold in the editor and select whole elements with one click.",
+  "version": "0.4.0",
+  "publisher": "rs-design",
+  "author": "RS Design",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#3a2216",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "navigator",
+    "outline",
+    "html",
+    "php",
+    "wordpress",
+    "css",
+    "scss",
+    "xml",
+    "fold",
+    "select element",
+    "tree",
+    "structure"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "espressoNavi",
+          "title": "Espresso Navi",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "espressoNavi": [
+        {
+          "type": "webview",
+          "id": "espressoNavi.tree",
+          "name": "Navigator",
+          "icon": "media/icon.svg"
+        }
+      ],
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "espressoNavi.explorerTree",
+          "name": "Espresso Navi",
+          "when": "config.espressoNavi.showInExplorer"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "espressoNavi.refresh",
+        "title": "Aktualisieren",
+        "icon": "$(refresh)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.select",
+        "title": "Element auswählen",
+        "icon": "$(selection)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.selectInner",
+        "title": "Inhalt auswählen (ohne Start-/End-Tag)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.toggleFold",
+        "title": "Im Editor auf-/zuklappen",
+        "icon": "$(fold)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.fold",
+        "title": "Im Editor zuklappen",
+        "icon": "$(fold-up)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.unfold",
+        "title": "Im Editor aufklappen",
+        "icon": "$(fold-down)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.foldChildren",
+        "title": "Alle Kinder im Editor zuklappen",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.unfoldRecursive",
+        "title": "Element inkl. Kinder im Editor aufklappen",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.copy",
+        "title": "Element kopieren",
+        "icon": "$(copy)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.cut",
+        "title": "Element ausschneiden",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.delete",
+        "title": "Element löschen",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.foldAllEditor",
+        "title": "Alles im Editor zuklappen",
+        "icon": "$(fold-up)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.unfoldAllEditor",
+        "title": "Alles im Editor aufklappen",
+        "icon": "$(fold-down)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.selectCurrent",
+        "title": "Umschließendes Element an Cursor auswählen",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.selectParent",
+        "title": "Auswahl auf Elternelement erweitern",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.collapseTree",
+        "title": "Baum einklappen",
+        "icon": "$(collapse-all)",
+        "category": "Espresso Navi"
+      },
+      {
+        "command": "espressoNavi.expandTree",
+        "title": "Baum ausklappen",
+        "icon": "$(expand-all)",
+        "category": "Espresso Navi"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "espressoNavi.selectCurrent",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "espressoNavi.selectParent",
+        "key": "ctrl+alt+up",
+        "mac": "cmd+alt+up",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "espressoNavi.foldAllEditor",
+          "when": "view =~ /^espressoNavi\\./",
+          "group": "navigation@1"
+        },
+        {
+          "command": "espressoNavi.unfoldAllEditor",
+          "when": "view =~ /^espressoNavi\\./",
+          "group": "navigation@2"
+        },
+        {
+          "command": "espressoNavi.collapseTree",
+          "when": "view =~ /^espressoNavi\\./",
+          "group": "navigation@3"
+        },
+        {
+          "command": "espressoNavi.refresh",
+          "when": "view =~ /^espressoNavi\\./",
+          "group": "navigation@4"
+        },
+        {
+          "command": "espressoNavi.expandTree",
+          "when": "view =~ /^espressoNavi\\./",
+          "group": "1_tree@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "espressoNavi.select",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.selectInner",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.toggleFold",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.fold",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.unfold",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.foldChildren",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.unfoldRecursive",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.copy",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.cut",
+          "when": "false"
+        },
+        {
+          "command": "espressoNavi.delete",
+          "when": "false"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "espressoNavi.select",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "1_select@1"
+        },
+        {
+          "command": "espressoNavi.selectInner",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "1_select@2"
+        },
+        {
+          "command": "espressoNavi.toggleFold",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "2_fold@0"
+        },
+        {
+          "command": "espressoNavi.fold",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "2_fold@1"
+        },
+        {
+          "command": "espressoNavi.unfold",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "2_fold@2"
+        },
+        {
+          "command": "espressoNavi.foldChildren",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "2_fold@3"
+        },
+        {
+          "command": "espressoNavi.unfoldRecursive",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "2_fold@4"
+        },
+        {
+          "command": "espressoNavi.copy",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "espressoNavi.cut",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "3_edit@2"
+        },
+        {
+          "command": "espressoNavi.delete",
+          "when": "webviewId =~ /^espressoNavi\\./ && webviewSection == 'node'",
+          "group": "3_edit@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Espresso Navi",
+      "properties": {
+        "espressoNavi.clickAction": {
+          "type": "string",
+          "enum": [
+            "select",
+            "reveal"
+          ],
+          "enumDescriptions": [
+            "Ganzes Element auswählen",
+            "Nur zum Element springen"
+          ],
+          "default": "select",
+          "description": "Aktion beim Klick auf ein Element im Navigator."
+        },
+        "espressoNavi.followCursor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Element unter dem Cursor im Navigator markieren."
+        },
+        "espressoNavi.expandDepth": {
+          "type": "number",
+          "default": 2,
+          "description": "Bis zu welcher Tiefe der Baum initial aufgeklappt ist."
+        },
+        "espressoNavi.parser": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "builtin",
+            "provider"
+          ],
+          "enumDescriptions": [
+            "PHP: eingebauter Parser (HTML + PHP gemischt). Andere Sprachen: Symbole des Sprach-Providers, Fallback auf eingebauten Parser.",
+            "Immer den eingebauten Parser verwenden.",
+            "Immer die Symbole des Sprach-Providers verwenden (wie die Gliederung)."
+          ],
+          "default": "auto",
+          "description": "Quelle für die Struktur."
+        },
+        "espressoNavi.colorIcons": {
+          "type": "boolean",
+          "default": true,
+          "description": "HTML-Tag-Icons nach Gruppe einfärben (Container, Text, Listen, Tabellen, Links/Formulare, Medien, Meta)."
+        },
+        "espressoNavi.focusEditorOnClick": {
+          "type": "boolean",
+          "default": true,
+          "description": "Beim Klick auf ein Element den Fokus in den Editor setzen (z. B. um gleich mit Cmd+C zu kopieren)."
+        },
+        "espressoNavi.provideFoldingRanges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Faltbereiche für PHP- und XML-Dateien anhand der erkannten Elemente bereitstellen (HTML-Tags in PHP-Templates werden faltbar)."
+        },
+        "espressoNavi.showInExplorer": {
+          "type": "boolean",
+          "default": false,
+          "description": "Navigator zusätzlich in der Explorer-Seitenleiste anzeigen."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --allow-missing-repository",
+    "publish": "vsce publish --allow-missing-repository",
+    "publish:ovsx": "ovsx publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/codicons": "^0.0.46-24",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.4.0"
+  }
+}

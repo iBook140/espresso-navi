@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6b4430"/>
+      <stop offset="1" stop-color="#2b1810"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8ee"/>
+      <stop offset="1" stop-color="#eadbc6"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <!-- Dampf -->
+  <g fill="none" stroke="#e8c9a0" stroke-width="9" stroke-linecap="round" opacity=".85">
+    <path d="M98 34c-10 12 10 20 0 34"/>
+    <path d="M128 28c-10 12 10 20 0 34"/>
+    <path d="M158 34c-10 12 10 20 0 34"/>
+  </g>
+  <!-- Henkel -->
+  <path d="M190 112h10a26 26 0 0 1 0 52h-14" fill="none" stroke="#fff3e2" stroke-width="13"/>
+  <!-- Tasse -->
+  <path d="M50 92h146v52a58 58 0 0 1-58 58h-30a58 58 0 0 1-58-58z" fill="url(#cup)"/>
+  <!-- Baumstruktur -->
+  <g fill="#6b4430">
+    <rect x="70" y="108" width="20" height="14" rx="4"/>
+    <rect x="96" y="111" width="64" height="8" rx="4"/>
+    <rect x="88" y="134" width="20" height="14" rx="4" fill="#c27a3e"/>
+    <rect x="114" y="137" width="52" height="8" rx="4" fill="#c27a3e"/>
+    <rect x="106" y="160" width="20" height="14" rx="4" fill="#d9a066"/>
+    <rect x="132" y="163" width="34" height="8" rx="4" fill="#d9a066"/>
+  </g>
+  <path d="M80 122v19h8M98 148v19h8" fill="none" stroke="#6b4430" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Untertasse -->
+  <rect x="36" y="206" width="184" height="14" rx="7" fill="#e8c9a0"/>
+</svg>

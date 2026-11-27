@@ -1,0 +1,11 @@
+.vscode/**
+src/**
+media/source/**
+node_modules/**
+tsconfig.json
+.gitignore
+**/*.map
+**/*.vsix
+test/**
+PUBLISHING.md
+zz_*
