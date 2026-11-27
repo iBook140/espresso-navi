@@ -29,7 +29,7 @@ Updates: Version in `package.json` erhöhen, `CHANGELOG.md` ergänzen, neu packe
 ```bash
 npx vsce login rs-design      # Token einfügen
 npm run publish               # aktuelle Version veröffentlichen
-npx vsce publish patch --allow-missing-repository   # Version +0.0.1 und veröffentlichen
+npx vsce publish patch   # Version +0.0.1 und veröffentlichen
 ```
 
 ## B) Open VSX (optional – für VSCodium, Cursor, Windsurf …)
