@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1
+- Demo-GIF in der Beschreibung
+
 ## 0.4.0
 - **Navigator neu als Webview** – volle Kontrolle über Darstellung und Drag & Drop, Aussehen wie gewohnt (Codicons, Theme-Farben, Einrückungslinien)
 - **Einfügelinie beim Ziehen**: zeigt, wo das Element landet

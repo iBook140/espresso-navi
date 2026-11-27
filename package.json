@@ -2,7 +2,7 @@
   "name": "espresso-navi",
   "displayName": "Espresso Navi",
   "description": "Nested element navigator for HTML, PHP templates, CSS/SCSS, XML & JS – fold/unfold in the editor and select whole elements with one click.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "publisher": "rs-design",
   "author": "RS Design",
   "license": "MIT",
